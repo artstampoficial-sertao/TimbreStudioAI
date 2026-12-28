@@ -10,3 +10,8 @@ __pycache__/
 *.zip
 snapshots/
 backups/
+/dist/
+/build/
+/release/
+*.spec
+*-smoke.json

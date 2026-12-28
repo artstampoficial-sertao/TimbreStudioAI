@@ -4,14 +4,14 @@ from concurrent.futures import ThreadPoolExecutor
 import core, roland, audio, diagnostic, integration
 class App(tk.Tk):
  def __init__(self):
-  super().__init__(); self.title("Timbre Studio AI | FA-06 • v0.2"); self.geometry("1130x760"); self.minsize(920,660)
+  super().__init__(); self.title("Timbre Studio AI | FA-06 • v0.2.1"); self.geometry("1130x760"); self.minsize(920,660)
   self.configure(bg="#101828"); self.protocol("WM_DELETE_WINDOW",self.destroy)
   self.executor=ThreadPoolExecutor(max_workers=1); self.snapshot=None; self.recipe=copy.deepcopy(core.RECIPES[0]); self.visible=[]; self.layer_index=0
   self.bg="#101828"; self.panel="#182537"; self.accent="#83d9e8"
   style=ttk.Style(self); style.theme_use("clam"); style.configure(".",background=self.panel,foreground="#e5edf7",font=("Segoe UI",10)); style.configure("TFrame",background=self.panel); style.configure("TButton",padding=8); style.configure("TCombobox",fieldbackground="#f3f6fa",foreground="#101828"); style.configure("TEntry",fieldbackground="#f3f6fa",foreground="#101828"); style.configure("Treeview",background=self.panel,fieldbackground=self.panel,foreground="#e5edf7",rowheight=27); style.map("Treeview",background=[("selected","#275976")])
   top=tk.Frame(self,bg=self.bg); top.pack(fill="x",padx=22,pady=(18,10))
   tk.Label(top,text="TIMBRE STUDIO AI",font=("Segoe UI",23,"bold"),bg=self.bg,fg="#eff8ff").pack(side="left")
-  tk.Label(top,text="ROLAND FA-06 / 07 / 08   •   V0.2   /   SEM ESCRITA MIDI",font=("Segoe UI",10),bg=self.bg,fg=self.accent).pack(side="right",pady=8)
+  tk.Label(top,text="ROLAND FA-06 / 07 / 08   •   V0.2.1   /   SEM ESCRITA MIDI",font=("Segoe UI",10),bg=self.bg,fg=self.accent).pack(side="right",pady=8)
   self.tabs=ttk.Notebook(self); self.tabs.pack(fill="both",expand=True,padx=22,pady=(0,12))
   self.studio=ttk.Frame(self.tabs,padding=14); self.midi=ttk.Frame(self.tabs,padding=20); self.match=ttk.Frame(self.tabs,padding=20)
   for frame,label in [(self.studio,"  Biblioteca e criação  "),(self.midi,"  Conexão MIDI  "),(self.match,"  Análise de WAV  ")]: self.tabs.add(frame,text=label)

@@ -1,0 +1,128 @@
+name: Windows - instalador e portátil
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Versão
+        id: meta
+        shell: pwsh
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "VERSION inválida" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - name: Instalar dependências e executar testes
+        run: |
+          python -m pip install -r requirements-build.txt
+          if ($LASTEXITCODE -ne 0) { throw "Dependências indisponíveis" }
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { throw "Dependências incompatíveis" }
+          python -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { throw "Testes unitários falharam" }
+          python launcher.py --self-test source-smoke.json --gui
+          if (Test-Path source-smoke.json) { Get-Content source-smoke.json }
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path source-smoke.json)) { throw "Teste de origem falhou" }
+          $source = Get-Content source-smoke.json -Raw | ConvertFrom-Json
+          if (-not $source.ok -or $source.gui -ne "ok") { throw "Teste de origem incompleto" }
+      - name: Empacotar programa e instalador
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name TimbreStudioAI --add-data "catalog.json:." --hidden-import mido.backends.rtmidi --hidden-import rtmidi --collect-all rtmidi --copy-metadata mido --copy-metadata python-rtmidi launcher.py
+          if ($LASTEXITCODE -ne 0) { throw "PyInstaller falhou" }
+          python installer/collect_licenses.py
+          if ($LASTEXITCODE -ne 0) { throw "Falha ao reunir avisos de licença" }
+          Copy-Item README.md dist/TimbreStudioAI/LEIA-ME.md
+          New-Item -ItemType Directory -Force release | Out-Null
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar Inno Setup" }
+          }
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe não encontrado" }
+          & $iscc "/DMyAppVersion=${{ steps.meta.outputs.version }}" "installer/TimbreStudioAI.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup falhou" }
+      - name: Testar executável portátil e instalação real
+        shell: pwsh
+        run: |
+          $expectedCount = (Get-Content source-smoke.json -Raw | ConvertFrom-Json).catalog_count
+          function Test-App($exe, $report) {
+            $process = Start-Process -FilePath $exe -ArgumentList @('--self-test', $report, '--gui') -WorkingDirectory $pwd.Path -Wait -PassThru
+            if (Test-Path $report) { Get-Content $report }
+            if ($process.ExitCode -ne 0 -or -not (Test-Path $report)) { throw "Falha no teste de $exe" }
+            $data = Get-Content $report -Raw | ConvertFrom-Json
+            if (-not $data.ok -or -not $data.frozen -or $data.gui -ne 'ok' -or $data.catalog_count -ne $expectedCount) { throw "Teste do pacote incompleto" }
+          }
+          Test-App (Join-Path $pwd.Path 'dist/TimbreStudioAI/TimbreStudioAI.exe') 'portable-smoke.json'
+          $setup = (Get-ChildItem release/TimbreStudioAI-Setup-*.exe | Select-Object -First 1).FullName
+          $installed = Join-Path $env:RUNNER_TEMP 'timbre-installed'
+          $p = Start-Process -FilePath $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$installed`"") -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Instalação de teste falhou: $($p.ExitCode)" }
+          Test-App (Join-Path $installed 'TimbreStudioAI.exe') 'installed-smoke.json'
+          $uninstaller = Join-Path $installed 'unins000.exe'
+          $p = Start-Process -FilePath $uninstaller -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Desinstalação de teste falhou" }
+      - name: Criar ZIP portátil e hashes SHA-256
+        shell: pwsh
+        run: |
+          $version = "${{ steps.meta.outputs.version }}"
+          Compress-Archive -Path dist/TimbreStudioAI -DestinationPath "release/TimbreStudioAI-Portable-v$version-win64.zip"
+          Get-ChildItem release -File | ForEach-Object {
+            "$((Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant())  $($_.Name)"
+          } | Set-Content -Encoding ascii release/SHA256SUMS.txt
+          Copy-Item portable-smoke.json, installed-smoke.json release/
+      - name: Guardar relatórios (inclusive em caso de erro)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-logs
+          path: "*-smoke.json"
+          if-no-files-found: warn
+      - name: Guardar arquivos Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: TimbreStudioAI-windows-v${{ steps.meta.outputs.version }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: TimbreStudioAI-windows-v${{ needs.build.outputs.version }}
+          path: release
+      - name: Publicar pré-lançamento sem sobrescrever versões antigas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Versão $tag já publicada; arquivos preservados."
+            exit 0
+          fi
+          gh release create "$tag" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Timbre Studio AI $tag (Windows x64)" --notes "Prévia experimental. Instalação e versão portátil; testes automatizados sem hardware. Sem escrita MIDI no Roland FA. Executáveis sem assinatura digital. Driver Roland oficial separado. Verifique SHA256SUMS.txt."

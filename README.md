@@ -1,6 +1,16 @@
-# Timbre Studio AI • v0.2
+# Timbre Studio AI • v0.2.1
 Protótipo independente para Windows, priorizando Roland FA-06/07/08. 27/12/2026.
  
+## Instalação no Windows (x64)
+
+- Abra [Releases](https://github.com/artstampoficial-sertao/TimbreStudioAI/releases) e procure a prévia mais recente. Se ainda não estiver disponível, confira [Actions](https://github.com/artstampoficial-sertao/TimbreStudioAI/actions/workflows/windows-release.yml).
+- **Setup**: baixe `TimbreStudioAI-Setup-v0.2.1-win64.exe`; o instalador em português cria um atalho no menu Iniciar e permite desinstalar pelo Windows. Não requer Python nem privilégio de administrador.
+- **Portátil**: baixe `TimbreStudioAI-Portable-v0.2.1-win64.zip`, extraia a pasta completa e abra `TimbreStudioAI.exe`. Mantenha a pasta `_internal` junto ao executável.
+- Confira a integridade com `Get-FileHash -Algorithm SHA256 caminho-do-arquivo` e compare com `SHA256SUMS.txt`. É um protótipo sem assinatura digital; o Windows pode mostrar aviso de reputação. Não desative suas proteções.
+- O driver USB MIDI/áudio Roland não acompanha o instalador. Instale-o por fontes oficiais, de acordo com seu Windows, para a leitura física.
+- O workflow testa catálogo, Tk, backend MIDI WinMM, diagnóstico simulado, instalação e desinstalação. Não valida comunicação com um FA físico. A V0.2.1 mantém a operação somente leitura/simulação, sem escrita de timbre.
+- Sem arquivo publicado ainda? No GitHub, abra Actions → Windows - instalador e portátil → Run workflow (main). Aguarde e confira os resultados antes de baixar; as versões anteriores publicadas são preservadas.
+
 ## Novidades da V0.2
 - Identificação Universal via MIDI: fabricante Roland, família FA e modelo FA-06/07/08.
 - Diagnóstico das 16 partes do Studio Set temporário, zonas, EQ, Common e MFX SN-A; snapshots exportáveis. Somente blocos solicitados; não é backup completo. Falha de um bloco Part interrompe a leitura, falhas opcionais são listadas.
@@ -10,7 +20,7 @@ Protótipo independente para Windows, priorizando Roland FA-06/07/08. 27/12/2026
 - 17 testes de unidade aprovados, incluindo transporte sintético, validação de identidade e fragmentos. Sem teste físico/GUI Windows.
 - O código original dos dois projetos externos foi estudado, mas não copiado. O adaptador JSON é independente.
  
-## Começar
+## Começar pelo código-fonte (alternativa ao instalador)
 1. Instale Python 3.10+ para Windows (inclua Tcl/Tk, padrão do instalador).
 2. Extraia todo o ZIP. Abra `Iniciar.bat` (ou `py -3 app.py`).
 3. Sem teclado: escolha uma das 32 receitas, altere parâmetros, camadas e exporte JSON. O botão Ver plano mostra a configuração manual. Não gera áudio.
@@ -25,7 +35,7 @@ Protótipo independente para Windows, priorizando Roland FA-06/07/08. 27/12/2026
 - Ajustes na interface não modificam o instrumento. Para aplicar hoje, use o painel físico ou um editor confiável e compare manualmente. Os offsets do Studio Set podem não afetar certas bases acústicas. Use volume baixo.
 - O plano numera as partes a partir de 1; no FA, em modo multi, habilite KBD switch apenas nas partes que deseja tocar, ajuste níveis relativos, verifique polifonia, efeitos globais e pedal; salve manualmente somente em slot USER livre após backup e aprovação.
 - Não implementado: integração automática com modelo de IA, escuta/controle em loop, integração FA Editor, leitura profunda de SN-S/PCM e mapeamento semântico completo de efeitos, gravação temporária via SysEx, backup completo e restauração.
-- Windows GUI/driver/hardware físico não testados. O ambiente de desenvolvimento Linux sem display confirmou import e compilação Python, mais testes de unidade. Não é um EXE compilado.
+- O workflow Windows executa teste da interface e do instalador; consulte o resultado da execução. Driver e hardware físico não testados.
 - Nenhum arquivo de fábrica ou gravação protegida acompanha o projeto. Não copie amostras Nord/Yamaha/Roland.
  
 ## Testar

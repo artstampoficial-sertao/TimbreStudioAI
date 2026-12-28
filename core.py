@@ -45,6 +45,6 @@ def export(r,path):
  Path(path).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf-8")
 def ai_prompt(description):
  return ("Crie uma receita original para Roland FA-06, sem copiar samples nem músicas. "
- "Responda somente JSON com name e layers (1 a 3). Cada layer deve conter exatamente base, level, cutoff, attack, release, reverb, chorus. "
+ "Responda somente JSON com name e layers (1 a 3), e opcionalmente guidance (objeto com strengths, limitations e next_steps, cada um uma lista de textos em português). Explique o que foi reconhecido, o que não pode confirmar e como melhorar a referência. Cada layer deve conter exatamente base, level, cutoff, attack, release, reverb, chorus. "
  f"Bases permitidas: {json.dumps(BASES,ensure_ascii=False)}. Faixas: {LIMITS}. "
  "Cutoff, attack e release são offsets, zero neutro. Não envie comandos MIDI. Pedido: "+description)

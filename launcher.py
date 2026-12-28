@@ -18,6 +18,8 @@ def self_test(report, with_gui=False):
         import core
         import diagnostic
         import integration
+        import guidance
+        import audition
         mido.set_backend("mido.backends.rtmidi")
         apis = rtmidi.get_compiled_api()
         if sys.platform == "win32" and rtmidi.API_WINDOWS_MM not in apis:
@@ -32,6 +34,13 @@ def self_test(report, with_gui=False):
         diff = integration.diff_recipe(core.RECIPES[0], snapshot)
         if diff["status"] != "preview_only":
             raise RuntimeError("Plano de comparação não está em simulação")
+        guided = guidance.text_report("reference", "Nord White Grand")
+        if guided["recipe"]["id"] != "white" or not guided["actions"]:
+            raise RuntimeError("Assistente de referência indisponível")
+        p = audition.make_progression()
+        if [c["root"]+c["quality"] for c in p["chords"]] != ["C","G","Am","F"]:
+            raise RuntimeError("Cadência local inválida")
+        result["guidance"] = result["audition"] = "ok"
         result.update(catalog_count=len(core.RECIPES), midi_backend="rtmidi",
                       midi_apis=apis, tk_version=tk.TkVersion, simulator="ok")
         if with_gui:
@@ -41,6 +50,18 @@ def self_test(report, with_gui=False):
                 root.update_idletasks()
                 if len(root.tree.get_children()) != len(core.RECIPES):
                     raise RuntimeError("Catálogo não carregado na interface")
+                root.guide_mode.set("reference")
+                root.guide_mode_update()
+                root.guide_query.set("Nord White Grand")
+                root.run_guide()
+                if not root.guide_result or root.guide_result["recipe"]["id"] != "white":
+                    raise RuntimeError("Ação de análise de referência não funcionou")
+                root.open_guided()
+                if root.recipe["id"] != "white" or len(root.audition_plan()["events"]) != 32:
+                    raise RuntimeError("Ação guiada ou teste sonoro não carregou")
+                root.aud_key.set("D")
+                if "Bm" not in root.aud_chords.get():
+                    raise RuntimeError("Alteração de tonalidade não atualizou o visor")
             finally:
                 root.destroy()
             result["gui"] = "ok"

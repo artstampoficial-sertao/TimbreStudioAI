@@ -125,4 +125,4 @@ jobs:
             echo "Versão $tag já publicada; arquivos preservados."
             exit 0
           fi
-          gh release create "$tag" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Timbre Studio AI $tag (Windows x64)" --notes "Prévia experimental. Instalação e versão portátil; testes automatizados sem hardware. Sem escrita MIDI no Roland FA. Executáveis sem assinatura digital. Driver Roland oficial separado. Verifique SHA256SUMS.txt."
+          gh release create "$tag" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Timbre Studio AI $tag (Windows x64)" --notes "Prévia experimental. Instalação e versão portátil; testes automatizados sem hardware. Sem escrita de timbres; teste sonoro opcional transmite apenas notas MIDI. FFmpeg opcional externo para vídeos. Executáveis sem assinatura digital. Driver Roland oficial separado. Verifique SHA256SUMS.txt."

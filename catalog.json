@@ -1,0 +1,1089 @@
+{
+  "schema": 1,
+  "bases": {
+    "grand1": [
+      "Full Grand 1",
+      89,
+      64,
+      1
+    ],
+    "grand2": [
+      "Full Grand 2",
+      89,
+      64,
+      2
+    ],
+    "deep": [
+      "Deep Grand",
+      89,
+      64,
+      4
+    ],
+    "bright": [
+      "BrightGrand",
+      89,
+      64,
+      5
+    ],
+    "upright": [
+      "UprightPiano",
+      89,
+      64,
+      6
+    ],
+    "rock": [
+      "Rock Grand",
+      89,
+      64,
+      8
+    ],
+    "pure73": [
+      "'73 Pure",
+      89,
+      64,
+      11
+    ],
+    "stage76": [
+      "'76 Stage",
+      89,
+      64,
+      12
+    ],
+    "tine73": [
+      "'73 Tine",
+      89,
+      64,
+      15
+    ],
+    "felt": [
+      "Felt Tine",
+      89,
+      64,
+      17
+    ],
+    "dyno": [
+      "Dyno Tine",
+      89,
+      64,
+      18
+    ],
+    "reed": [
+      "Pure Reed",
+      89,
+      64,
+      30
+    ],
+    "dirtyreed": [
+      "Dirty Reed",
+      89,
+      64,
+      33
+    ],
+    "fm": [
+      "FM EP 1",
+      95,
+      72,
+      58
+    ],
+    "pad": [
+      "Soft Pad 1",
+      95,
+      64,
+      42
+    ],
+    "jp": [
+      "JP-8 Pad 1",
+      95,
+      64,
+      17
+    ],
+    "strings": [
+      "Slow Strings",
+      89,
+      64,
+      92
+    ],
+    "egrand": [
+      "E.Grand",
+      87,
+      64,
+      8
+    ],
+    "saep": [
+      "SA EP 1",
+      87,
+      64,
+      16
+    ]
+  },
+  "recipes": [
+    {
+      "id": "white",
+      "name": "Grand Cristal",
+      "brand": "Nord",
+      "category": "Acústico",
+      "reference": "White Grand",
+      "character": "Brilho delicado, presença e definição",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "grand1",
+          "level": 105,
+          "cutoff": 8,
+          "attack": 0,
+          "release": 0,
+          "reverb": 25,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "white",
+        "cristal",
+        "brilhante",
+        "nord"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "royal",
+      "name": "Grand Natural",
+      "brand": "Nord",
+      "category": "Acústico",
+      "reference": "Royal Grand 3D",
+      "character": "Equilíbrio e sensação de espaço",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "grand1",
+          "level": 102,
+          "cutoff": 0,
+          "attack": 0,
+          "release": 0,
+          "reverb": 32,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "royal",
+        "natural",
+        "equilibrado",
+        "nord"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "velvet",
+      "name": "Grand Veludo",
+      "brand": "Nord",
+      "category": "Acústico",
+      "reference": "Velvet Grand",
+      "character": "Som aveludado, suave e cheio",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "deep",
+          "level": 100,
+          "cutoff": -8,
+          "attack": 0,
+          "release": 0,
+          "reverb": 31,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "velvet",
+        "quente",
+        "suave",
+        "escuro",
+        "nord"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "imperial",
+      "name": "Grand Imperial Style",
+      "brand": "Nord",
+      "category": "Acústico",
+      "reference": "Grand Imperial",
+      "character": "Grave amplo, personalidade mais escura",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "deep",
+          "level": 101,
+          "cutoff": -5,
+          "attack": 0,
+          "release": 0,
+          "reverb": 24,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "imperial",
+        "grave",
+        "escuro",
+        "nord"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "silver",
+      "name": "Grand Prata",
+      "brand": "Nord",
+      "category": "Acústico",
+      "reference": "Silver Grand",
+      "character": "Agudos definidos e ataque claro",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "bright",
+          "level": 100,
+          "cutoff": 3,
+          "attack": 0,
+          "release": 0,
+          "reverb": 20,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "silver",
+        "prata",
+        "ataque",
+        "brilho",
+        "nord"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "feltupright",
+      "name": "Upright Íntimo",
+      "brand": "Nord",
+      "category": "Acústico",
+      "reference": "Felt Upright / Soft Grand",
+      "character": "Ataque delicado e caráter intimista",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "upright",
+          "level": 95,
+          "cutoff": -15,
+          "attack": 0,
+          "release": 0,
+          "reverb": 21,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "felt",
+        "upright",
+        "intimista",
+        "oração",
+        "nord"
+      ],
+      "notes": "O FA não possui necessariamente a mesma amostra com feltro."
+    },
+    {
+      "id": "astoria",
+      "name": "Grand Madeira",
+      "brand": "Nord",
+      "category": "Acústico",
+      "reference": "Astoria Grand",
+      "character": "Calor, madeira e dinâmica expressiva",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "grand2",
+          "level": 100,
+          "cutoff": -5,
+          "attack": 0,
+          "release": 0,
+          "reverb": 20,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "astoria",
+        "vintage",
+        "quente",
+        "nord"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cfx",
+      "name": "Concert Brilhante",
+      "brand": "Yamaha",
+      "category": "Acústico",
+      "reference": "CFX (CP/YC)",
+      "character": "Grave firme e agudos definidos",
+      "source": "https://usa.yamaha.com/musical-instruments/keyboards/products/synthesizers/cp88-73/features.html",
+      "layers": [
+        {
+          "base": "grand1",
+          "level": 106,
+          "cutoff": 9,
+          "attack": 0,
+          "release": 0,
+          "reverb": 23,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "cfx",
+        "yamaha",
+        "concerto",
+        "brilhante"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "s700",
+      "name": "Studio Expressivo",
+      "brand": "Yamaha",
+      "category": "Acústico",
+      "reference": "S700 (S90 ES / CP / YC)",
+      "character": "Equilíbrio e presença musical",
+      "source": "https://usa.yamaha.com/musical-instruments/keyboards/products/synthesizers/cp88-73/features.html",
+      "layers": [
+        {
+          "base": "grand2",
+          "level": 104,
+          "cutoff": 1,
+          "attack": 0,
+          "release": 0,
+          "reverb": 24,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "s700",
+        "s90",
+        "yamaha",
+        "expressivo"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "c7",
+      "name": "Studio Pop",
+      "brand": "Yamaha",
+      "category": "Acústico",
+      "reference": "C7 (CP)",
+      "character": "Ataque claro para banda e pop",
+      "source": "https://usa.yamaha.com/musical-instruments/keyboards/products/synthesizers/cp88-73/features.html",
+      "layers": [
+        {
+          "base": "bright",
+          "level": 105,
+          "cutoff": 6,
+          "attack": 0,
+          "release": 0,
+          "reverb": 15,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "c7",
+        "pop",
+        "banda",
+        "yamaha"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bos",
+      "name": "Concert Profundo",
+      "brand": "Yamaha",
+      "category": "Acústico",
+      "reference": "Bösendorfer Imperial 290 (CP)",
+      "character": "Graves ricos e ressonância",
+      "source": "https://usa.yamaha.com/musical-instruments/keyboards/products/synthesizers/cp88-73/features.html",
+      "layers": [
+        {
+          "base": "deep",
+          "level": 102,
+          "cutoff": -6,
+          "attack": 0,
+          "release": 0,
+          "reverb": 24,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "bosendorfer",
+        "imperial",
+        "yamaha",
+        "profundo"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "roland",
+      "name": "Grand de Palco",
+      "brand": "Roland",
+      "category": "Acústico",
+      "reference": "RD-2000 V-Piano / SuperNATURAL",
+      "character": "Piano equilibrado de palco",
+      "source": "https://www.roland.com/br/products/rd-2000_ex/",
+      "layers": [
+        {
+          "base": "grand1",
+          "level": 108,
+          "cutoff": 0,
+          "attack": 0,
+          "release": 0,
+          "reverb": 21,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "roland",
+        "rd",
+        "fantom",
+        "v",
+        "piano",
+        "palco"
+      ],
+      "notes": "Aproximação: o FA não tem motor V-Piano."
+    },
+    {
+      "id": "fa",
+      "name": "FA Grand Gospel",
+      "brand": "Roland",
+      "category": "Acústico",
+      "reference": "FA Full Grand 1 / BrightGrand",
+      "character": "Base interna com presença gospel",
+      "source": "https://cdn.roland.com/assets/media/pdf/FA-06_08_SoundList_je01_W.pdf",
+      "layers": [
+        {
+          "base": "grand1",
+          "level": 108,
+          "cutoff": 5,
+          "attack": 0,
+          "release": 0,
+          "reverb": 22,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "fa",
+        "gospel",
+        "grand",
+        "roland"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "stockholm",
+      "name": "Tines Redondo",
+      "brand": "Nord",
+      "category": "Elétrico",
+      "reference": "EP9 Stockholm / MK I",
+      "character": "Grave redondo e ataque dinâmico",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "tine73",
+          "level": 101,
+          "cutoff": -3,
+          "attack": 0,
+          "release": 0,
+          "reverb": 25,
+          "chorus": 12
+        }
+      ],
+      "tags": [
+        "nord",
+        "stockholm",
+        "rhodes",
+        "tines"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "nefertiti",
+      "name": "Vintage Soul",
+      "brand": "Nord",
+      "category": "Elétrico",
+      "reference": "EP8 Nefertiti MKI",
+      "character": "Caráter vintage e ataque em forte",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "stage76",
+          "level": 102,
+          "cutoff": 4,
+          "attack": 0,
+          "release": 0,
+          "reverb": 18,
+          "chorus": 8
+        }
+      ],
+      "tags": [
+        "nefertiti",
+        "nord",
+        "rhodes",
+        "vintage",
+        "soul"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "brighttine",
+      "name": "Tines Cristal",
+      "brand": "Nord",
+      "category": "Elétrico",
+      "reference": "EP5 Bright Tines",
+      "character": "Tines brilhantes e presença",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "dyno",
+          "level": 97,
+          "cutoff": 8,
+          "attack": 0,
+          "release": 0,
+          "reverb": 22,
+          "chorus": 18
+        }
+      ],
+      "tags": [
+        "bright",
+        "tines",
+        "nord",
+        "ep5"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "rd73",
+      "name": "EP Ballad 73",
+      "brand": "Yamaha",
+      "category": "Elétrico",
+      "reference": "73 RD / 73 RD Studio",
+      "character": "Tines quentes para acompanhar voz",
+      "source": "https://usa.yamaha.com/musical-instruments/keyboards/products/synthesizers/cp88-73/features.html",
+      "layers": [
+        {
+          "base": "pure73",
+          "level": 100,
+          "cutoff": -5,
+          "attack": 0,
+          "release": 0,
+          "reverb": 25,
+          "chorus": 14
+        }
+      ],
+      "tags": [
+        "yamaha",
+        "73",
+        "rd",
+        "rhodes",
+        "ballad"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "rd78",
+      "name": "EP Chorus 78",
+      "brand": "Yamaha",
+      "category": "Elétrico",
+      "reference": "78 RD",
+      "character": "EP suave com chorus",
+      "source": "https://usa.yamaha.com/musical-instruments/keyboards/products/synthesizers/cp88-73/features.html",
+      "layers": [
+        {
+          "base": "tine73",
+          "level": 100,
+          "cutoff": -1,
+          "attack": 0,
+          "release": 0,
+          "reverb": 29,
+          "chorus": 23
+        }
+      ],
+      "tags": [
+        "yamaha",
+        "78",
+        "rd",
+        "chorus"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "wurli",
+      "name": "Reed Vintage",
+      "brand": "Yamaha / clássico",
+      "category": "Elétrico",
+      "reference": "Wurlitzer / Wr",
+      "character": "Médios presentes, ataque de palheta",
+      "source": "https://usa.yamaha.com/musical-instruments/keyboards/products/synthesizers/cp88-73/features.html",
+      "layers": [
+        {
+          "base": "reed",
+          "level": 96,
+          "cutoff": 5,
+          "attack": 0,
+          "release": 0,
+          "reverb": 18,
+          "chorus": 5
+        }
+      ],
+      "tags": [
+        "wurlitzer",
+        "wurli",
+        "wr",
+        "reed"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dx",
+      "name": "FM Bell 80s",
+      "brand": "Nord / Yamaha",
+      "category": "Elétrico",
+      "reference": "DX Full Tines / DX7",
+      "character": "Ataque metálico e brilho digital",
+      "source": "https://www.nordkeyboards.com/sounds/piano-library/",
+      "layers": [
+        {
+          "base": "fm",
+          "level": 95,
+          "cutoff": 5,
+          "attack": 0,
+          "release": 0,
+          "reverb": 32,
+          "chorus": 12
+        }
+      ],
+      "tags": [
+        "dx",
+        "dx7",
+        "fm",
+        "full",
+        "tines",
+        "digital"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dyno",
+      "name": "Dyno Stage",
+      "brand": "Roland",
+      "category": "Elétrico",
+      "reference": "Dyno Tine / RD style",
+      "character": "EP de palco com brilho",
+      "source": "https://cdn.roland.com/assets/media/pdf/FA-06_08_SoundList_je01_W.pdf",
+      "layers": [
+        {
+          "base": "dyno",
+          "level": 100,
+          "cutoff": 4,
+          "attack": 0,
+          "release": 0,
+          "reverb": 22,
+          "chorus": 12
+        }
+      ],
+      "tags": [
+        "roland",
+        "dyno",
+        "palco"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cp80",
+      "name": "Electric Grand Live",
+      "brand": "Yamaha",
+      "category": "Elétrico",
+      "reference": "CP80 / CP70",
+      "character": "Grand elétrico com ataque firme",
+      "source": "https://usa.yamaha.com/musical-instruments/keyboards/products/synthesizers/cp88-73/features.html",
+      "layers": [
+        {
+          "base": "egrand",
+          "level": 100,
+          "cutoff": 3,
+          "attack": 0,
+          "release": 0,
+          "reverb": 20,
+          "chorus": 8
+        }
+      ],
+      "tags": [
+        "cp80",
+        "cp70",
+        "electric",
+        "grand",
+        "yamaha"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mks",
+      "name": "Digital Stage EP",
+      "brand": "Roland",
+      "category": "Elétrico",
+      "reference": "RD-1000 / MKS-20",
+      "character": "Personalidade digital clássica de palco",
+      "source": "https://www.roland.com/br/products/rd-2000_ex/",
+      "layers": [
+        {
+          "base": "saep",
+          "level": 102,
+          "cutoff": 2,
+          "attack": 0,
+          "release": 0,
+          "reverb": 22,
+          "chorus": 12
+        }
+      ],
+      "tags": [
+        "rd1000",
+        "mks20",
+        "sa",
+        "ep",
+        "digital",
+        "roland"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "german",
+      "name": "German Concert Style",
+      "brand": "Roland",
+      "category": "Acústico",
+      "reference": "RD-2000 EX German Concert",
+      "character": "Grand versátil para solo e banda",
+      "source": "https://www.roland.com/br/products/rd-2000_ex/",
+      "layers": [
+        {
+          "base": "grand2",
+          "level": 105,
+          "cutoff": 2,
+          "attack": 0,
+          "release": 0,
+          "reverb": 23,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "german",
+        "concert",
+        "rd2000",
+        "ex",
+        "fantom",
+        "roland"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "essential",
+      "name": "Essential Upright Style",
+      "brand": "Roland",
+      "category": "Acústico",
+      "reference": "RD-2000 EX Essential Upright",
+      "character": "Piano vertical íntimo",
+      "source": "https://www.roland.com/br/products/rd-2000_ex/",
+      "layers": [
+        {
+          "base": "upright",
+          "level": 97,
+          "cutoff": -4,
+          "attack": 0,
+          "release": 0,
+          "reverb": 26,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "essential",
+        "upright",
+        "rd2000",
+        "roland"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "soak",
+      "name": "Soaking Piano",
+      "brand": "Worship",
+      "category": "Worship",
+      "reference": "Grand + warm pad",
+      "character": "Suave, fundo contínuo, oração",
+      "source": "https://sundaysounds.com/blogs/news/piano-ep-pad-patch-sunday-keys",
+      "layers": [
+        {
+          "base": "deep",
+          "level": 98,
+          "cutoff": -5,
+          "attack": 0,
+          "release": 0,
+          "reverb": 34,
+          "chorus": 0
+        },
+        {
+          "base": "pad",
+          "level": 36,
+          "cutoff": -12,
+          "attack": 18,
+          "release": 24,
+          "reverb": 65,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "worship",
+        "pad",
+        "soaking",
+        "oração",
+        "adoração",
+        "suave"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "worship",
+      "name": "Worship Grand",
+      "brand": "Worship",
+      "category": "Worship",
+      "reference": "Piano + pad",
+      "character": "Piano definido, pad estéreo discreto",
+      "source": "https://sundaysounds.com/blogs/news/piano-ep-pad-patch-sunday-keys",
+      "layers": [
+        {
+          "base": "grand1",
+          "level": 106,
+          "cutoff": 4,
+          "attack": 0,
+          "release": 0,
+          "reverb": 29,
+          "chorus": 0
+        },
+        {
+          "base": "pad",
+          "level": 39,
+          "cutoff": -8,
+          "attack": 14,
+          "release": 20,
+          "reverb": 58,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "worship",
+        "pad",
+        "adoração",
+        "louvor",
+        "piano"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "build",
+      "name": "Crescendo de Adoração",
+      "brand": "Worship",
+      "category": "Worship",
+      "reference": "Grand + pad analógico + strings",
+      "character": "Camadas crescentes para refrão",
+      "source": "https://sundaysounds.com/blogs/news/piano-ep-pad-patch-sunday-keys",
+      "layers": [
+        {
+          "base": "grand1",
+          "level": 106,
+          "cutoff": 4,
+          "attack": 0,
+          "release": 0,
+          "reverb": 25,
+          "chorus": 0
+        },
+        {
+          "base": "jp",
+          "level": 42,
+          "cutoff": -7,
+          "attack": 18,
+          "release": 21,
+          "reverb": 55,
+          "chorus": 0
+        },
+        {
+          "base": "strings",
+          "level": 21,
+          "cutoff": -3,
+          "attack": 10,
+          "release": 14,
+          "reverb": 40,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "worship",
+        "crescendo",
+        "refrão",
+        "strings",
+        "pad"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "intimate",
+      "name": "Oração Íntima",
+      "brand": "Worship",
+      "category": "Worship",
+      "reference": "Upright + gentle pad",
+      "character": "Ambiente íntimo e escuro",
+      "source": "https://sundaysounds.com/blogs/news/piano-ep-pad-patch-sunday-keys",
+      "layers": [
+        {
+          "base": "upright",
+          "level": 95,
+          "cutoff": -10,
+          "attack": 0,
+          "release": 0,
+          "reverb": 37,
+          "chorus": 0
+        },
+        {
+          "base": "pad",
+          "level": 29,
+          "cutoff": -15,
+          "attack": 22,
+          "release": 25,
+          "reverb": 60,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "worship",
+        "oração",
+        "felt",
+        "íntima",
+        "pad"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "epw",
+      "name": "EP Atmosphere",
+      "brand": "Worship",
+      "category": "Worship",
+      "reference": "Tines + pad",
+      "character": "EP macio e espaço sem encobrir a voz",
+      "source": "https://sundaysounds.com/blogs/news/piano-ep-pad-patch-sunday-keys",
+      "layers": [
+        {
+          "base": "pure73",
+          "level": 100,
+          "cutoff": -4,
+          "attack": 0,
+          "release": 0,
+          "reverb": 35,
+          "chorus": 16
+        },
+        {
+          "base": "pad",
+          "level": 35,
+          "cutoff": -12,
+          "attack": 21,
+          "release": 24,
+          "reverb": 62,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "worship",
+        "rhodes",
+        "ep",
+        "pad",
+        "elétrico"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "triple",
+      "name": "Piano EP Pad",
+      "brand": "Worship",
+      "category": "Worship",
+      "reference": "Grand + worship EP + soft pad",
+      "character": "Textura harmônica com piano na frente",
+      "source": "https://sundaysounds.com/blogs/news/piano-ep-pad-patch-sunday-keys",
+      "layers": [
+        {
+          "base": "grand1",
+          "level": 103,
+          "cutoff": 2,
+          "attack": 0,
+          "release": 0,
+          "reverb": 27,
+          "chorus": 0
+        },
+        {
+          "base": "tine73",
+          "level": 25,
+          "cutoff": -5,
+          "attack": 0,
+          "release": 0,
+          "reverb": 28,
+          "chorus": 12
+        },
+        {
+          "base": "pad",
+          "level": 32,
+          "cutoff": -9,
+          "attack": 15,
+          "release": 22,
+          "reverb": 56,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "worship",
+        "piano",
+        "ep",
+        "pad",
+        "camada",
+        "layer"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "gospel",
+      "name": "Gospel Live",
+      "brand": "Worship",
+      "category": "Worship",
+      "reference": "Grand brilhante + pad discreto",
+      "character": "Presença na banda, pouco reverb no piano",
+      "source": "https://sundaysounds.com/blogs/news/piano-ep-pad-patch-sunday-keys",
+      "layers": [
+        {
+          "base": "bright",
+          "level": 108,
+          "cutoff": 3,
+          "attack": 0,
+          "release": 0,
+          "reverb": 17,
+          "chorus": 0
+        },
+        {
+          "base": "jp",
+          "level": 25,
+          "cutoff": -8,
+          "attack": 12,
+          "release": 14,
+          "reverb": 42,
+          "chorus": 0
+        }
+      ],
+      "tags": [
+        "gospel",
+        "igreja",
+        "banda",
+        "animado",
+        "louvor",
+        "worship"
+      ],
+      "notes": ""
+    }
+  ]
+}

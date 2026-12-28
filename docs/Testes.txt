@@ -1,0 +1,22 @@
+test_metrics (test_core.AudioTests.test_metrics) ... ok
+test_all_recipes (test_core.CatalogTests.test_all_recipes) ... ok
+test_export (test_core.CatalogTests.test_export) ... ok
+test_offsets (test_core.CatalogTests.test_offsets) ... ok
+test_reject (test_core.CatalogTests.test_reject) ... ok
+test_search (test_core.CatalogTests.test_search) ... ok
+test_decode (test_core.MidiTests.test_decode) ... ok
+test_request (test_core.MidiTests.test_request) ... ok
+test_address_and_sizes (test_diagnostic.DiagnosticTests.test_address_and_sizes) ... ok
+test_diff (test_diagnostic.DiagnosticTests.test_diff) ... ok
+test_editor_summary (test_diagnostic.DiagnosticTests.test_editor_summary) ... ok
+test_fragment_validation (test_diagnostic.DiagnosticTests.test_fragment_validation) ... ok
+test_identity_strict (test_diagnostic.DiagnosticTests.test_identity_strict) ... ok
+test_ports (test_diagnostic.DiagnosticTests.test_ports) ... ok
+test_read_session_fake_io (test_diagnostic.DiagnosticTests.test_read_session_fake_io) ... ok
+test_save_no_overwrite (test_diagnostic.DiagnosticTests.test_save_no_overwrite) ... ok
+test_sna_and_scope (test_diagnostic.DiagnosticTests.test_sna_and_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.048s
+
+OK

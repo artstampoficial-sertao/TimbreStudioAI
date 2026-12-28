@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.syx
+*.mid
+*.wav
+*.bin
+*.svd
+*.zip
+snapshots/
+backups/
